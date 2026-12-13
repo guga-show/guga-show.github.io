@@ -68,6 +68,10 @@ header{background:var(--choc);color:var(--cream);position:sticky;top:0;z-index:2
 .chip[aria-current=true] .dot{box-shadow:inset 0 0 0 2px #fff8}
 .det{display:grid;gap:26px;margin-top:8px}
 .stage{border-radius:18px;cursor:zoom-in}
+.sw{position:relative}
+.va{position:absolute;top:50%;right:14px;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:0;background:#3b1d12d9;color:#fbefdc;font-size:30px;line-height:1;box-shadow:0 6px 18px #0004;z-index:2}
+.va:hover{background:var(--fc,var(--acc));color:#fff}
+.va.l{right:auto;left:14px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
 .tab{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:0 16px;min-height:44px;font-size:15px}
 .tab[aria-pressed=true]{background:var(--fc,var(--acc));border-color:transparent;color:#fff;font-weight:700}
@@ -168,7 +172,7 @@ function sabor(id,k){
  <div class="det">
  <div class="head"><div><h1>${esc(t.nome)} · ${esc(n)}</h1><div class="swatch" style="background:${c}"></div></div>
  <div class="pn"><button class="nb" data-go="${id}-${pv}" aria-label="Sabor anterior">‹ ${esc(nomeF(id,pv))}</button><button class="nb" data-go="${id}-${nx}" aria-label="Próximo sabor">${esc(nomeF(id,nx))} ›</button></div></div>
- <div>${pic(views[0].src,views[0].t,"r16 stage","id=\"stage\"")}
+ <div class="sw">${pic(views[0].src,views[0].t,"r16 stage","id=\"stage\"")}${views.length>1?`<button class="va" id="va" aria-label="Ver ${esc(views[1].l)}">›</button>`:""}</div><div>
  <div class="tabs">${views.length>1?views.map((v,j)=>`<button class="tab" data-v="${j}" aria-pressed="${j==0}">${esc(v.l)}</button>`).join(""):""}<button class="nb" id="full">⤢ Tela cheia</button></div></div>
  <div class="sec"><h2>Prévia do arquivo de impressão</h2><p>Arte plana como vai para a gráfica. Toque para ampliar.</p>
  <div class="prints">${prints.map((p,j)=>`<div class="pr">${pic(p.src,p.t,"","data-p=\""+j+"\"")}<h3>${esc(p.l)}</h3><p>${esc(p.d)}</p></div>`).join("")}</div></div>
@@ -176,7 +180,11 @@ function sabor(id,k){
  <div class="nav2"><button class="nb" data-go="${id}-${pv}">‹ ${esc(nomeF(id,pv))}</button><button class="nb all" data-go="${id}">Todos os sabores</button><button class="nb" data-go="${id}-${nx}">${esc(nomeF(id,nx))} ›</button></div>
  </div></div></section>`;
  let cur=0;const stage=document.getElementById("stage"),main=stage.querySelector("img");
- app.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{cur=+b.dataset.v;stage.classList.remove("ok");main.src=views[cur].src;main.alt=views[cur].t;app.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-pressed",x==b))});
+ const va=document.getElementById("va");
+ function setView(j){if(j==cur)return;cur=j;stage.classList.remove("ok");main.src=views[cur].src;main.alt=views[cur].t;app.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.v==cur));
+  if(va){const last=cur==views.length-1;va.classList.toggle("l",last);va.textContent=last?"‹":"›";va.setAttribute("aria-label","Ver "+views[last?0:cur+1].l)}}
+ app.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setView(+b.dataset.v));
+ if(va)va.onclick=e=>{e.stopPropagation();setView((cur+1)%views.length)};
  stage.addEventListener("click",()=>{if(stage.classList.contains("ok"))open(all,cur)});
  document.getElementById("full").onclick=()=>open(all,cur);
  app.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{if(b.classList.contains("ok"))open(all,views.length+ +b.dataset.p)}));
