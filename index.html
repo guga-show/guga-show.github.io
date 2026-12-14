@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Embalagens Pannetto</title>
-<meta name="claude:search" content="Apresentação interativa das embalagens de bolo Pannetto. Escolha o tipo de embalagem (bandeja alta, bolo tradicional, cinta com laço), veja os sabores com prévia e abra cada um para ver os mockups e a prévia do arquivo de impressão. Galeria de mockups com navegação entre sabores, tela cheia e zoom.">
+<meta name="claude:search" content="Apresentação interativa das embalagens de bolo Pannetto. Escolha o tipo de embalagem (alta, tradicional, longa), veja os sabores com prévia e abra cada um para ver os mockups e a prévia do arquivo de impressão. Galeria de mockups com navegação entre sabores, tela cheia e zoom.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
 <style>
@@ -125,9 +125,9 @@ footer{background:var(--choc);color:#d9bfa6;font-size:14px}
 const F={cenoura:["Cenoura","#ee7622"],fuba:["Fubá","#ba7c1a"],mesclado:["Mesclado","#e21e26"],formigueiro:["Formigueiro","#2c4aa8"],crocante:["Chocolate Crocante","#804c2c"],ninho:["Ninho","#d99a1a"],chocolate:["Chocolate","#643824"],limao:["Limão","#1ca049"],laranja:["Laranja","#f0821e"],banana:["Banana","#b87a2e"]};
 const ALL=Object.keys(F);
 const T={
- alta:{nome:"Bandeja alta",sub:"Rótulo vertical: peça da tampa + faixa lateral, na bandeja redonda alta",hero:"cenoura_alta_34",flavors:ALL,views:[["34","Vista 3/4"],["topo","Vista de cima"]],print:[["vertical","Rótulo vertical","Tampa + faixa lateral com tabela nutricional"]]},
- vulcao:{nome:"Bolo tradicional",sub:"Rótulo de tampa em onda, na bandeja de bolo tradicional",hero:"mesclado_vulcao_34",flavors:ALL,views:[["34","Vista 3/4"],["topo","Vista de cima"]],print:[["tampa","Rótulo de tampa","Arte em onda com informações no verso"]]},
- laco:{nome:"Cinta com laço",sub:"Cinta com laço e encaixe no fundo, sem cola, para a bandeja G 220",hero:"chocolate_laco",flavors:["chocolate","banana","cenoura"],views:[["","Mockup"]],print:[["laco","Arte da cinta","Frente com laço e verso"],["laco_faca","Arquivo com faca G 220","Arte montada na faca, com vincos e encaixe"]]}
+ alta:{nome:"Embalagem alta",sub:"Rótulo vertical: peça da tampa + faixa lateral, na bandeja redonda alta",hero:"cenoura_alta_34",flavors:ALL,views:[["34","Vista 3/4"],["topo","Vista de cima"]],print:[["vertical","Rótulo vertical","Tampa + faixa lateral com tabela nutricional"]]},
+ vulcao:{nome:"Embalagem tradicional",sub:"Rótulo de tampa em onda, na bandeja redonda tradicional",hero:"mesclado_vulcao_34",flavors:ALL,views:[["34","Vista 3/4"],["topo","Vista de cima"]],print:[["tampa","Rótulo de tampa","Arte em onda com informações no verso"]]},
+ laco:{nome:"Embalagem longa",sub:"Cinta com laço e encaixe no fundo, sem cola, para a bandeja G 220",hero:"chocolate_laco",flavors:["chocolate","banana","cenoura"],views:[["","Mockup"]],print:[["laco","Arte da cinta","Frente com laço e verso"],["laco_faca","Arquivo com faca G 220","Arte montada na faca, com vincos e encaixe"]]}
 };
 const nomeF=(t,k)=>t=="laco"&&k=="banana"?"Fit de Banana":F[k][0];
 const src=(t,k,v)=>`img/${k}_${t}${v?"_"+v:""}.jpg`;
