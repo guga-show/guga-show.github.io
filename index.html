@@ -30,6 +30,7 @@ header{background:var(--choc);color:var(--cream);position:sticky;top:0;z-index:2
 .tnav a{padding:9px 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:99px;text-decoration:none;color:#ead6c1;font-size:15px}
 .tnav a[aria-current=true]{background:var(--acc);color:#fff;font-weight:700}
 .tnav a:hover{color:#fff}
+.tnav .s{display:none}
 .crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:#d8bea6;padding:0 max(5vw,16px) 10px}
 .crumbs a{color:#f0dcc6}
 .crumbs:empty{display:none}
@@ -107,7 +108,7 @@ footer{background:var(--choc);color:#d9bfa6;font-size:14px}
 #lbs button{flex:none;width:84px;height:56px;padding:0;overflow:hidden;border:2px solid transparent;background:#ffffff12}
 #lbs button[aria-current=true]{border-color:var(--acc)}
 #lbs img{width:100%;height:100%;object-fit:contain}
-@media(max-width:640px){.tnav{margin-left:0;width:100%}.nav2{grid-template-columns:1fr 1fr}.nav2 .all{grid-column:1/-1;order:3}}
+@media(max-width:640px){.bar{gap:8px;padding:8px 14px}.logo{font-size:22px}.tnav{margin-left:0;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:#00000033;border-radius:99px}.tnav a{justify-content:center;min-height:40px;padding:6px 4px;font-size:14px}.tnav .f{display:none}.tnav .s{display:inline}.nav2{grid-template-columns:1fr 1fr}.nav2 .all{grid-column:1/-1;order:3}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -144,7 +145,7 @@ function watch(root){root.querySelectorAll(".ph img").forEach(im=>{const box=im.
  if(im.complete&&im.naturalWidth)ok();else if(im.complete)fail()})}
 function preload(list){list.forEach(s=>{const i=new Image();i.src=s})}
 function chrome(id,parts){
- tnav.innerHTML=Object.entries(T).map(([k,t])=>`<a href="#${k}" aria-current="${k==id}">${esc(t.nome)}</a>`).join("");
+ tnav.innerHTML=Object.entries(T).map(([k,t])=>`<a href="#${k}" aria-current="${k==id}" aria-label="${esc(t.nome)}"><span class="f">${esc(t.nome)}</span><span class="s">${esc(t.nome.replace(/^Embalagem /,"").replace(/^./,c=>c.toUpperCase()))}</span></a>`).join("");
  cr.innerHTML=parts.map(([h,l])=>h?`<a href="#${h}">${esc(l)}</a>`:`<span aria-current="page">${esc(l)}</span>`).join("<span>›</span>");
  back.hidden=!parts.length;view.up=parts.length>1?parts[parts.length-2][0]:"inicio";
 }
